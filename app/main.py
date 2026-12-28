@@ -595,7 +595,7 @@ async def chat_completions(
             route_layer=decision.layer,
             provider=res.provider,
             cache_hit=False,
-            fallback_used=res.fallback_used,
+            fallback_used=resilience.fallback_used,
             latency_ms=total_latency_ms,
             estimated_cost_usd=est_cost,
             estimated_saved_usd=est_saved,

@@ -1,0 +1,211 @@
+text,label
+"Hey how are you doing today",chat
+"What is the capital of Australia",chat
+"Good morning tell me something interesting",chat
+"Who invented the telephone",chat
+"Translate thank you very much into Spanish",chat
+"How many continents are there on Earth",chat
+"Can you tell me a quick fun fact about space",chat
+"What time zone is Tokyo in",chat
+"Namaste aaj ka din kaisa rahega",chat
+"Which planet is known as the red planet",chat
+"What does HTTP stand for in simple words",chat
+"Hello can we chat for a minute",chat
+"Give me three quick tips for better sleep",chat
+"What is the tallest mountain in India",chat
+"Explain what inflation is like I am ten",chat
+"Who wrote the novel Nineteen Eighty Four",chat
+"Is water denser than ice",chat
+"How do I stay consistent while studying at the library",chat
+"What is the currency used in Japan",chat
+"Tell me a short clean joke",chat
+"What are good high protein vegetarian breakfast ideas",chat
+"Where is the Great Barrier Reef located",chat
+"How do birds navigate during migration",chat
+"What is the full form of CPU and RAM",chat
+"Thank you that helped a lot",chat
+"Which language has the most native speakers",chat
+"Batao aaj shaam gym ke baad kya khau",chat
+"When does monsoon season usually start in Uttar Pradesh",chat
+"What is photosynthesis in two sentences",chat
+"Suggest a calm morning routine for students",chat
+"What is the boiling point of water at sea level",chat
+"Bye see you tomorrow",chat
+"Who won the first cricket world cup",chat
+"What makes coffee keep people awake",chat
+"Briefly tell me what a firewall protects against",chat
+"Write a Python function to reverse a linked list",code
+"My FastAPI endpoint returns 422 on valid JSON payload",code
+"Debug this TypeError NoneType object is not subscriptable",code
+"How do I remove duplicate rows in a PostgreSQL table",code
+"Fix my Docker Compose healthcheck for Redis",code
+"Implement binary search in C++ using STL vectors",code
+"Why does my async function never await properly",code
+"Refactor this nested loop to reduce time complexity",code
+"Convert this raw SQL join into SQLAlchemy ORM query",code
+"How do I handle pagination in a REST API",code
+"My loop keeps running forever when the counter stays zero",code
+"Sort a list of dictionaries by the created timestamp key",code
+"Parse an ISO timestamp string into UTC timezone",code
+"Catch connection timeouts cleanly during HTTP retries",code
+"Why is my join query duplicating rows in the report",code
+"Show how to validate nested JSON fields with Pydantic",code
+"Fix the merge conflict markers left after pulling main",code
+"Create a regex pattern to match valid email addresses",code
+"Write unit tests with mocks for an HTTP client",code
+"Mera SQL query slow hai index kaise lagau",code
+"Add CORS middleware to allow requests from localhost",code
+"Extract unique hostnames from an access log file",code
+"How do I stream server sent events to a browser client",code
+"Read environment variables safely without hardcoding secrets",code
+"My build fails with ModuleNotFoundError inside virtual environment",code
+"Serialize a dataclass object into clean UTF-8 JSON",code
+"Check if a string has balanced parentheses using a stack",code
+"Write a bash script to rotate log files older than seven days",code
+"Configure GitHub Actions to run automated checks on push",code
+"How do I prevent SQL injection when taking user input",code
+"Cache repeated database lookups with a TTL expiration",code
+"Why does mutable default argument leak state across calls",code
+"Convert a CSV file into newline delimited JSON records",code
+"Limit concurrent tasks to five using a semaphore",code
+"Generate a SHA256 digest of a UTF-8 string",code
+"Calculate the compound interest on 5000 at 8 percent for 2 years",math
+"Solve for x in 3x + 7 = 22",math
+"Find the derivative of x cubed plus 4x squared",math
+"What is the integral of sin(x) from 0 to pi",math
+"Compute the determinant of a 2x2 matrix",math
+"Find the probability of rolling two sixes in a row",math
+"What is 18 percent of 45500 plus 1275",math
+"How many permutations exist for the letters in APPLE",math
+"Find the standard deviation of 2 4 4 4 5 5 7 9",math
+"If a shirt costs 800 after a 20 percent discount what was its original price",math
+"Two pipes fill a tank in 6 and 12 hours how long together",math
+"A bag has 4 red balls and 6 blue balls odds of drawing two red ones",math
+"A train travels 180 km in 3 hours how fast is it moving",math
+"Find the area of a triangle with base 14 and height 9",math
+"Solve the quadratic equation x^2 - 5x + 6 = 0",math
+"Calculate 245 * 18 / 4",math
+"What is the sum of the first 50 positive integers",math
+"Find the volume of a cylinder with radius 7 and height 10",math
+"If log base 2 of x equals 5 find x",math
+"Ek dukaan par 15 percent chhoot ke baad 850 rupaye dena pada asali daam kya tha",math
+"How many ways can 3 students be chosen from a group of 10",math
+"Compute the eigenvalues of a diagonal matrix with entries 3 and 7",math
+"Find the midpoint between coordinates 2,4 and 8,10",math
+"What is the factorial of 6",math
+"At what simple interest rate does money double in 8 years",math
+"A circle has circumference 44 cm find its radius",math
+"Find the hypotenuse when the other two sides are 9 and 12",math
+"Evaluate the limit of sin(x) divided by x as x approaches zero",math
+"What is the median of 12 3 9 21 7 15 4",math
+"Convert 72 km per hour into meters per second",math
+"If three workers finish a job in 12 days how long for four workers",math
+"Calculate the variance of the numbers 10 20 30 40",math
+"How many degrees are inside a regular hexagon",math
+"Find the remainder when 1234 is divided by 9",math
+"Check whether 271 is a prime number",math
+"What are the trade-offs between Redis and Memcached for caching",reasoning
+"Design a rate limiter for a multi-tenant public gateway",reasoning
+"Compare monolithic architecture and microservices for a small startup",reasoning
+"Analyze the pros and cons of fine-tuning versus RAG",reasoning
+"Walk me step by step through diagnosing a sudden latency spike",reasoning
+"Which is better for time series logs PostgreSQL or ClickHouse and why",reasoning
+"Three boxes are mislabeled and you pick one fruit how do you fix all labels",reasoning
+"If latency jumps every Monday morning what should I investigate first",reasoning
+"Why might adding more servers fail to speed up a slow checkout flow",reasoning
+"Evaluate whether a circuit breaker should fail open or fail closed",reasoning
+"How should I prioritize bugs versus new features before a launch deadline",reasoning
+"Explain the root cause chain when a slow downstream vendor triggers retries",reasoning
+"Compare SQLite and PostgreSQL when scaling past a single machine",reasoning
+"Prove that the square root of 2 cannot be written as a simple fraction",reasoning
+"Critique this rollout plan for zero downtime schema migrations",reasoning
+"What strategy should a solo developer use to cut LLM spend by half",reasoning
+"Difference between optimistic locking and pessimistic locking under contention",reasoning
+"When would you pick horizontal sharding over vertical scaling",reasoning
+"Reason through whether exact caching breaks personalized outputs",reasoning
+"You have 8 identical coins and one is heavier find it in two weighings",reasoning
+"How do eventual consistency and strong consistency affect payment ledgers",reasoning
+"Should an early team invest in Kubernetes right away or start simpler",reasoning
+"Weigh cost latency and reliability when picking a fallback model",reasoning
+"If CPU is idle but requests time out what bottlenecks could explain it",reasoning
+"Compare batch processing and streaming ingestion for fraud alerts",reasoning
+"Why does adding jitter prevent thundering herds after an outage",reasoning
+"What happens to tail latency when one parallel dependency slows down",reasoning
+"Assess the risk of trusting client supplied tenant identifiers",reasoning
+"How would you break a ten million row migration into safe phases",reasoning
+"Mera project resume ke liye strong dikhe iske liye kaunsa feature zyada impact dalega",reasoning
+"Trade-offs between sliding window logs and token bucket counters",reasoning
+"When does premature abstraction hurt maintainability more than duplication",reasoning
+"Diagnose why memory climbs steadily for six hours before restarting",reasoning
+"Compare exponential backoff with fixed delay under heavy load",reasoning
+"Evaluate the privacy implications of logging raw user prompts",reasoning
+"Summarize this long research article into five bullet points",summary
+"Give me a TL;DR of the meeting transcript below",summary
+"Extract action items and owners from these standup notes",summary
+"Condense this three page policy document into one short paragraph",summary
+"Pull out the key takeaways from this quarterly report",summary
+"Shorten this email thread and highlight the final decision",summary
+"Turn these messy lecture notes into crisp study bullets",summary
+"Provide an executive brief covering the main risks and wins",summary
+"Boil down this customer call into three problems and next steps",summary
+"Recap what changed across the last five release announcements",summary
+"Distill this podcast transcript down to its core lessons",summary
+"Highlight only the deadlines and deliverables mentioned in this doc",summary
+"Is lambe paragraph ke main points batao",summary
+"Meeting ki transcript se tasks aur deadlines nikaal do",summary
+"Give me the gist of this news piece in two sentences",summary
+"Trim this lengthy proposal without losing the budget numbers",summary
+"List the main arguments for and against from this pasted essay",summary
+"Create a brief overview of this product specification text",summary
+"Compress these survey responses into top recurring themes",summary
+"Write a quick digest of what happened in yesterday's sync",summary
+"Take these raw interview remarks and organize the highlights",summary
+"Reduce this blog draft to a 60 word abstract",summary
+"Pull out every agreed decision from the Slack conversation",summary
+"Give me a one minute briefing on this attached contract text",summary
+"Extract the core milestones from this project update message",summary
+"Is chapter ka chhota sa saar likh do revision ke liye",summary
+"Condense the troubleshooting log into the timeline of events",summary
+"Turn this noisy feedback dump into four clear categories",summary
+"Provide a compact snapshot of these weekly team updates",summary
+"Summarize the strengths and gaps highlighted by the reviewer",summary
+"Wrap up this debate transcript with each side's main point",summary
+"Show only the conclusions and recommendations from this paper",summary
+"Boil this ten minute walkthrough down to the essential steps",summary
+"Extract unresolved questions from these brainstorming notes",summary
+"Give a quick bulleted recap of the onboarding handbook",summary
+"Write an email requesting a two day leave from my manager",creative
+"Draft a LinkedIn post announcing my open source milestone",creative
+"Write a short story about a lighthouse keeper who loses the radio",creative
+"Create a cover letter for an AI engineering internship role",creative
+"Write a poem about rain falling on an empty train station",creative
+"Draft a YouTube script introducing my new gateway project",creative
+"Generate five catchy taglines for a student library brand",creative
+"Write an Instagram caption for my latest charcoal portrait sketch",creative
+"Draft a polite message apologizing to a professor for missing lab",creative
+"Write a Twitter thread breaking down how I cut API spend",creative
+"Help me pitch my side project to a mentor in three lines",creative
+"Turn this rejection into a gracious follow up note",creative
+"Write a short welcome speech for our college tech club event",creative
+"Draft a crisp cold DM to a startup founder about an internship",creative
+"Write a compelling bio for my GitHub and portfolio page",creative
+"Craft a playful birthday wish for my college roommate",creative
+"Write a persuasive product launch blurb for a study tracker app",creative
+"Draft a blog post titled Lessons From My First Merged Pull Request",creative
+"Create a fictional dialogue between two detectives in a cafe",creative
+"Write a catchy headline for my coffee brand launch",creative
+"Compose a thank you email after finishing a technical interview",creative
+"Brainstorm ten creative names for a weekend hackathon team",creative
+"Write a motivational quote poster line for late night builders",creative
+"Draft an announcement post for our campus workshop registration",creative
+"Write a humorous out of office reply for exam week",creative
+"Help me rewrite this stiff message so it sounds warm and friendly",creative
+"Create a short cinematic voiceover script for a 30 second reel",creative
+"Write a heartfelt farewell note for a graduating senior",creative
+"Draft a catchy newsletter intro about new AI engineering trends",creative
+"Compose a friendly reminder message asking a teammate for slides",creative
+"Write a whimsical bedtime tale starring a curious red fox",creative
+"Draft a slogan for an affordable hostel tiffin service",creative
+"Ek startup founder ko internship maangne ke liye smart email likho",creative
+"Write an engaging hook for a tutorial reel about smart caching",creative
+"Craft an apology message to a user affected by brief downtime",creative
