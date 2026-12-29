@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartLLM Gateway - Observability Console</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">SmartLLM Gateway</div>
+          <div class="brand-sub"><span id="sidebarEnv">local</span> / v1.0</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="nav-group-label">Observability</div>
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="traces" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 18h10"></path>
+          </svg>
+          <span>Traces</span>
+        </button>
+        <button class="nav-item" data-view="playground" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Playground</span>
+        </button>
+
+        <div class="nav-group-label">Infrastructure</div>
+        <button class="nav-item" data-view="system" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>System &amp; Health</span>
+        </button>
+        <a class="nav-item nav-link" href="/docs" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>OpenAPI Docs</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebarKeyBtn" class="conn-pill" type="button">
+          <span id="sidebarKeyDot" class="status-dot dot-muted"></span>
+          <span id="sidebarKeyLabel">API key not set</span>
+        </button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeText">Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span class="crumb-root">smart-llm-gateway</span>
+          <span class="crumb-sep">/</span>
+          <span id="breadcrumbCurrent" class="crumb-current">Overview</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="health-badge" title="Gateway readiness">
+            <span id="healthDot" class="status-dot dot-muted"></span>
+            <span id="healthText">Checking...</span>
+          </div>
+          <select id="autoRefreshSelect" class="control-select" aria-label="Auto refresh interval">
+            <option value="0">Auto: Off</option>
+            <option value="5000">Auto: 5s</option>
+            <option value="15000">Auto: 15s</option>
+            <option value="30000">Auto: 30s</option>
+          </select>
+          <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+          <button id="openSettingsBtn" class="btn btn-primary" type="button">API Key</button>
+        </div>
+      </header>
+
+      <div id="authBanner" class="banner hidden">
+        <span>Enter your gateway API key (e.g. from <code>GATEWAY_API_KEYS</code> in <code>.env</code>) to inspect traces, stats, and run Playground requests.</span>
+        <button id="authBannerBtn" class="btn btn-primary btn-sm" type="button">Configure Key</button>
+      </div>
+
+      <main class="content">
+        <!-- OVERVIEW VIEW -->
+        <section id="view-overview" class="view active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Requests</div>
+              <div id="kpiTotalReq" class="kpi-value mono">0</div>
+              <div id="kpiTotalSub" class="kpi-sub">0 tokens total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cache Hit Rate</div>
+              <div id="kpiCacheRate" class="kpi-value mono">0.0%</div>
+              <div id="kpiCacheSub" class="kpi-sub">0 Redis hits</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Shadow Cost Saved</div>
+              <div id="kpiSaved" class="kpi-value mono">$0.0000</div>
+              <div id="kpiSavedSub" class="kpi-sub">0.0% vs baseline</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Latency</div>
+              <div id="kpiLatency" class="kpi-value mono">0.0 ms</div>
+              <div id="kpiLatencySub" class="kpi-sub">Across logged runs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Fallbacks Triggered</div>
+              <div id="kpiFallbacks" class="kpi-value mono">0</div>
+              <div id="kpiFallbacksSub" class="kpi-sub">Cross-provider rescues</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Errors / 429s</div>
+              <div id="kpiErrors" class="kpi-value mono">0</div>
+              <div id="kpiErrorsSub" class="kpi-sub">0 rate limited</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Traffic by Intent Route</h2>
+                <span class="panel-hint">6-category tiered router</span>
+              </div>
+              <div id="routeBars" class="bar-list">
+                <div class="empty-inline">No trace data yet.</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Provider Share</h2>
+                <span class="panel-hint">Primary vs backup</span>
+              </div>
+              <div class="donut-wrap">
+                <svg id="providerDonut" viewBox="0 0 120 120" width="132" height="132" aria-label="Provider distribution chart"></svg>
+                <div id="providerLegend" class="legend-list">
+                  <div class="empty-inline">No provider calls yet.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Trace Latency (ms)</h2>
+              <div class="legend-inline">
+                <span class="legend-chip"><span class="swatch swatch-cache"></span>Cache Hit</span>
+                <span class="legend-chip"><span class="swatch swatch-upstream"></span>Upstream LLM</span>
+                <span class="legend-chip"><span class="swatch swatch-error"></span>Error / 429</span>
+              </div>
+            </div>
+            <div id="latencyChart" class="spark-wrap">
+              <div class="empty-inline">Send prompts in Playground to see live latency bars.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Traces</h2>
+              <button id="goToTracesBtn" class="btn btn-ghost btn-sm" type="button">View all traces</button>
+            </div>
+            <div class="table-wrap">
+              <table class="trace-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Run / Prompt</th>
+                    <th>Route</th>
+                    <th>Provider</th>
+                    <th>Cache</th>
+                    <th class="num">Latency</th>
+                    <th class="num">Tokens</th>
+                    <th class="num">Saved</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentBody">
+                  <tr><td colspan="9" class="empty-cell">No runs logged yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRACES VIEW -->
+        <section id="view-traces" class="view">
+          <div class="panel">
+            <div class="toolbar">
+              <input id="traceSearch" class="control-input search-input" type="search" placeholder="Filter by prompt, request ID, model, or client..." />
+              <select id="filterRoute" class="control-select" aria-label="Filter by route">
+                <option value="">All routes</option>
+                <option value="chat">chat</option>
+                <option value="code">code</option>
+                <option value="math">math</option>
+                <option value="reasoning">reasoning</option>
+                <option value="summary">summary</option>
+                <option value="creative">creative</option>
+              </select>
+              <select id="filterProvider" class="control-select" aria-label="Filter by provider">
+                <option value="">All providers</option>
+                <option value="groq">groq</option>
+                <option value="gemini">gemini</option>
+                <option value="none">none</option>
+              </select>
+              <select id="filterStatus" class="control-select" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="success">success</option>
+                <option value="rate_limited">rate_limited</option>
+                <option value="error">error</option>
+              </select>
+              <select id="filterCache" class="control-select" aria-label="Filter by cache hit">
+                <option value="">All cache states</option>
+                <option value="true">Cache hit</option>
+                <option value="false">Cache miss</option>
+              </select>
+              <select id="filterLimit" class="control-select" aria-label="Row limit">
+                <option value="50">50 rows</option>
+                <option value="100">100 rows</option>
+                <option value="250">250 rows</option>
+              </select>
+              <button id="clearFiltersBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+              <button id="exportCsvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+            </div>
+            <div class="toolbar-meta">
+              <span id="tracesCount" class="mono muted">0 traces</span>
+              <span class="muted">Click any row to inspect trace details</span>
+            </div>
+            <div class="table-wrap">
+              <table class="trace-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Request ID</th>
+                    <th>Prompt</th>
+                    <th>Route / Layer</th>
+                    <th>Provider / Model</th>
+                    <th>Flags</th>
+                    <th class="num">Latency</th>
+                    <th class="num">Tokens</th>
+                    <th class="num">Cost</th>
+                    <th class="num">Saved</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="tracesTableBody">
+                  <tr><td colspan="11" class="empty-cell">No traces found.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLAYGROUND VIEW -->
+        <section id="view-playground" class="view">
+          <div class="playground-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Prompt Request</h2>
+                <span class="panel-hint mono">POST /v1/chat/completions</span>
+              </div>
+
+              <div class="sample-row">
+                <span class="muted">Quick samples:</span>
+                <button class="sample-chip" data-sample="chat" type="button">chat</button>
+                <button class="sample-chip" data-sample="code" type="button">code</button>
+                <button class="sample-chip" data-sample="math" type="button">math</button>
+                <button class="sample-chip" data-sample="reasoning" type="button">reasoning</button>
+                <button class="sample-chip" data-sample="summary" type="button">summary</button>
+                <button class="sample-chip" data-sample="creative" type="button">creative</button>
+              </div>
+
+              <div class="form-row-3">
+                <label class="field">
+                  <span>Model</span>
+                  <select id="pgModel" class="control-select">
+                    <option value="auto">auto (Smart Router)</option>
+                    <option value="groq">groq (Force Primary)</option>
+                    <option value="gemini">gemini (Force Primary)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Temperature: <strong id="pgTempVal" class="mono">0.7</strong></span>
+                  <input id="pgTemp" type="range" min="0" max="2" step="0.1" value="0.7" />
+                </label>
+                <label class="field">
+                  <span>Max tokens (optional)</span>
+                  <input id="pgMaxTokens" class="control-input mono" type="number" min="1" max="8192" placeholder="auto" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>System message (optional)</span>
+                <textarea id="pgSystem" class="control-textarea mono" rows="2" placeholder="You are a concise, accurate assistant."></textarea>
+              </label>
+
+              <label class="field">
+                <span>User prompt</span>
+                <textarea id="pgPrompt" class="control-textarea" rows="6" placeholder="Ask anything - e.g. Debug this SQL query, solve 45 * 18, or summarize text..."></textarea>
+              </label>
+
+              <div class="pg-actions">
+                <span class="muted">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                <button id="pgSendBtn" class="btn btn-primary" type="button">Run Request</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Run Output &amp; Trace Meta</h2>
+                <div class="pg-header-badges">
+                  <span id="pgRateLimit" class="badge badge-neutral hidden"></span>
+                  <span id="pgStatusBadge" class="badge badge-neutral">Idle</span>
+                </div>
+              </div>
+
+              <div id="pgEmpty" class="empty-box">
+                Run a prompt to inspect the response, selected route, cache status, fallback behavior, and shadow cost savings. Run the same prompt twice to see an instant Redis cache hit.
+              </div>
+
+              <div id="pgResult" class="hidden">
+                <div id="pgMetaGrid" class="meta-strip"></div>
+                <div class="sub-label">Assistant Output</div>
+                <pre id="pgContent" class="output-pre"></pre>
+                <div class="sub-label-row">
+                  <span class="sub-label">Raw Response JSON</span>
+                  <button id="pgCopyJsonBtn" class="btn btn-ghost btn-sm" type="button">Copy JSON</button>
+                </div>
+                <pre id="pgRawJson" class="json-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYSTEM & HEALTH VIEW -->
+        <section id="view-system" class="view">
+          <div id="sysCards" class="kpi-grid sys-grid"></div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Circuit Breakers</h2>
+                <span class="panel-hint">CLOSED / HALF_OPEN / OPEN</span>
+              </div>
+              <div id="breakerCards" class="breaker-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Configured Providers</h2>
+                <span class="panel-hint">GET /v1/models</span>
+              </div>
+              <div id="providerList" class="provider-list">
+                <div class="empty-inline">Configure API key to view models.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Prometheus Metrics</h2>
+              <div class="topbar-actions">
+                <input id="metricsFilter" class="control-input search-sm" type="search" placeholder="Filter metric name..." />
+                <button id="metricsRefreshBtn" class="btn btn-secondary btn-sm" type="button">Reload</button>
+                <button id="metricsCopyBtn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+              </div>
+            </div>
+            <pre id="metricsPre" class="json-pre metrics-pre">Loading /metrics...</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Trace Inspector Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="traceDrawer" class="drawer" aria-hidden="true" aria-label="Trace inspector">
+    <div class="drawer-header">
+      <div class="drawer-title-row">
+        <span id="drawerStatusDot" class="status-dot dot-muted"></span>
+        <span id="drawerHttpBadge" class="badge badge-neutral mono">200</span>
+        <span id="drawerReqId" class="mono drawer-req-id">req_...</span>
+        <button id="drawerCopyIdBtn" class="btn btn-ghost btn-sm" type="button">Copy ID</button>
+      </div>
+      <button id="drawerCloseBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Close inspector">Close</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-tab="overview" type="button">Overview</button>
+      <button class="drawer-tab" data-tab="metadata" type="button">Metadata</button>
+      <button class="drawer-tab" data-tab="raw" type="button">Raw JSON</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawer-tab-overview" class="drawer-panel active"></div>
+      <div id="drawer-tab-metadata" class="drawer-panel"></div>
+      <div id="drawer-tab-raw" class="drawer-panel">
+        <div class="sub-label-row">
+          <span class="sub-label">Audit Log Record</span>
+          <button id="drawerCopyJsonBtn" class="btn btn-ghost btn-sm" type="button">Copy JSON</button>
+        </div>
+        <pre id="drawerRawJson" class="json-pre"></pre>
+      </div>
+    </div>
+  </aside>
+
+  <!-- API Key / Connection Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div id="settingsBackdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Gateway Connection</h3>
+        <button id="closeSettingsBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Gateway Base URL</span>
+          <input id="cfgApiBase" class="control-input mono" type="url" placeholder="http://127.0.0.1:8001" />
+        </label>
+        <label class="field">
+          <span>Gateway API Key</span>
+          <input id="cfgApiKey" class="control-input mono" type="password" placeholder="sk-gw-local-dev-key" autocomplete="off" />
+        </label>
+        <label class="check-row">
+          <input id="cfgRemember" type="checkbox" checked />
+          <span>Remember API key in this browser (localStorage)</span>
+        </label>
+        <div id="settingsStatus" class="settings-status muted"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="clearKeyBtn" class="btn btn-ghost" type="button">Clear Key</button>
+        <div class="footer-right">
+          <button id="testConnBtn" class="btn btn-secondary" type="button">Test Connection</button>
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
